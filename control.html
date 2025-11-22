@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrice LED - Contrôle</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .control-panel {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="range"],
+        input[type="color"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #444;
+            border-radius: 6px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        input[type="color"] {
+            height: 60px;
+            cursor: pointer;
+        }
+        
+        button {
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #2196F3;
+            color: white;
+        }
+        
+        #connection-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+        
+        .connected {
+            background: #44ff44;
+            box-shadow: 0 0 10px #44ff44;
+        }
+        
+        .disconnected {
+            background: #ff4444;
+        }
+        
+        #preview-container {
+            background: #111;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        #preview-matrix {
+            display: flex;
+            flex-direction: column;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .preview-row {
+            display: flex;
+        }
+        
+        .preview-pixel {
+            width: 15px;
+            height: 15px;
+            background: #222;
+            border: 1px solid #333;
+            margin: 1px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        
+        .preview-pixel:hover {
+            border-color: #666;
+        }
+        
+        .preview-pixel.on {
+            box-shadow: 0 0 4px currentColor;
+        }
+        
+        #density-value {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px;
+            background: #FF9800;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .file-input-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎛️ Contrôle Matrice LED</h1>
+        
+        <div class="control-panel">
+            <h2>Connexion <span id="connection-indicator" class="disconnected"></span></h2>
+            
+            <div class="control-group">
+                <label for="peer-id-input">ID Peer de l'iPad :</label>
+                <input type="text" id="peer-id-input" placeholder="Entrez l'ID Peer">
+                <small style="color:#aaa; display:block; margin-top:6px;">Récupérez l'ID affiché en haut de l'écran sur l'iPad (HUD)</small>
+            </div>
+            
+            <button class="btn-primary" id="connect-btn">Connecter</button>
+        </div>
+        
+        <div class="control-panel">
+            <h2>Paramètres</h2>
+            
+            <div class="control-group">
+                <label for="density-slider">
+                    Densité de pixels : <span id="density-value">20</span>
+                </label>
+                <input type="range" id="density-slider" min="5" max="100" value="20">
+            </div>
+            
+            <div class="control-group">
+                <label for="color-picker">Couleur :</label>
+                <input type="color" id="color-picker" value="#ff0000">
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>Actions</h2>
+            
+            <div class="button-group">
+                <button class="btn-secondary" id="fill-btn">Remplir</button>
+                <button class="btn-danger" id="clear-btn">Effacer</button>
+                <label for="image-input" class="file-input-label">📷 Importer Image</label>
+                <input type="file" id="image-input" accept="image/*">
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>Aperçu</h2>
+            <div id="preview-container">
+                <div id="preview-matrix"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="control.js"></script>
+</body>
+</html>

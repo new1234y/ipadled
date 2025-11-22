@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrice LED - Accueil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.8);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2);
+        }
+        
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .card-description {
+            color: #bbb;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .card-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        
+        .card-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 255, 136, 0.4);
+        }
+        
+        .features {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+        }
+        
+        .features h3 {
+            margin-bottom: 20px;
+            color: #00ff88;
+            font-size: 1.2em;
+        }
+        
+        .features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .features li {
+            padding: 10px;
+            border-left: 3px solid #00ff88;
+            padding-left: 15px;
+            color: #ccc;
+        }
+        
+        .features li::before {
+            content: '✓ ';
+            color: #00ff88;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LED MATRIX CONTROL</h1>
+        <p class="subtitle">Système de contrôle de matrice LED virtuelle en temps réel</p>
+        
+        <div class="cards-container">
+            <!-- Card for display page -->
+            <div class="card">
+                <div class="card-icon">📺</div>
+                <div class="card-title">Affichage</div>
+                <div class="card-description">
+                    Ouvrez cette page sur votre iPad pour afficher la matrice LED virtuelle en plein écran.
+                </div>
+                <a href="display.html" class="card-link">Aller à l'affichage</a>
+            </div>
+            
+            <!-- Card for control page -->
+            <div class="card">
+                <div class="card-icon">🎛️</div>
+                <div class="card-title">Contrôle</div>
+                <div class="card-description">
+                    Ouvrez cette page sur votre PC pour contrôler la matrice LED et envoyer des dessins.
+                </div>
+                <a href="control.html" class="card-link">Aller au contrôle</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h3>Fonctionnalités</h3>
+            <ul>
+                <li>Connexion WebRTC temps réel entre iPad et PC</li>
+                <li>Dessin pixel par pixel personnalisé</li>
+                <li>Sélecteur de couleur intégré</li>
+                <li>Import et conversion d'images</li>
+                <li>Contrôle de densité des pixels</li>
+                <li>Interface tactile optimisée pour iPad</li>
+                <li>Compatible iOS 12 et versions ultérieures</li>
+                <li>Effet lumineux réaliste sur les pixels</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
